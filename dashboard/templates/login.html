@@ -1,498 +1,360 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SkillX Console | Secure Access</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            400: '#7983f5',
-                            500: '#5865F2',
-                            600: '#4752C4',
-                            700: '#3c45a5',
-                        },
-                        cyber: {
-                            purple: '#a855f7',
-                            cyan: '#06b6d4',
-                            emerald: '#10b981',
-                            amber: '#f59e0b'
-                        }
-                    },
-                    animation: {
-                        'float': 'floating 4s ease-in-out infinite',
-                        'pulse-slow': 'pulseGlow 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'shimmer': 'shimmer 2.5s infinite linear',
-                        'spin-slow': 'spin 14s linear infinite',
-                    },
-                    keyframes: {
-                        floating: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.7', transform: 'scale(1.08)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillX Console — Sign in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          }
         }
-    </script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <style>
-        :root {
-            --glow-color: rgba(88, 101, 242, 0.35);
-        }
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #070a13;
-            overflow-x: hidden;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
-        
-        /* Dynamic Cyber Grid */
-        .cyber-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 70%, transparent 100%);
-        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #141415;
+      --bg-card: #19191b;
+      --bg-raised: #232325;
+      --border: rgba(237, 237, 237, 0.08);
+      --border-strong: rgba(237, 237, 237, 0.14);
+      --text-primary: #ededed;
+      --text-secondary: #a1a1a6;
+      --text-muted: #85858b;
+      --accent: #5865f2;
+      --accent-ink: #7983f5;
+      --positive: #4cc38a;
+      --negative: #e5484d;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        /* Glassmorphism Card with Gradient Border */
-        .glass-card {
-            background: linear-gradient(135deg, rgba(17, 24, 39, 0.75) 0%, rgba(13, 18, 30, 0.85) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 
-                0 0 0 1px rgba(255, 255, 255, 0.05),
-                0 20px 50px -10px rgba(0, 0, 0, 0.8),
-                0 0 40px -10px var(--glow-color);
-            position: relative;
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
 
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 1.5rem;
-            padding: 1.5px;
-            background: linear-gradient(135deg, rgba(88, 101, 242, 0.6), rgba(168, 85, 247, 0.2), rgba(6, 182, 212, 0.5));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
+    html, body {
+      height: 100%;
+    }
 
-        /* Spotlight hover effect */
-        .spotlight-card {
-            position: relative;
-            overflow: hidden;
-        }
-        .spotlight-card::after {
-            content: '';
-            position: absolute;
-            top: var(--mouse-y, -1000px);
-            left: var(--mouse-x, -1000px);
-            width: 380px;
-            height: 380px;
-            background: radial-gradient(circle, rgba(88, 101, 242, 0.15), transparent 70%);
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            transition: opacity 0.3s;
-            opacity: 0;
-        }
-        .spotlight-card:hover::after {
-            opacity: 1;
-        }
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Input styling */
-        .cyber-input {
-            background: rgba(10, 14, 26, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .cyber-input:focus {
-            background: rgba(15, 23, 42, 0.85);
-            border-color: #5865F2;
-            box-shadow: 0 0 20px rgba(88, 101, 242, 0.35);
-        }
+    .auth-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
 
-        /* Button Glow & Shimmer */
-        .btn-glow {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #5865F2 0%, #7033ff 100%);
-            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .btn-glow:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        }
-        .btn-glow:active {
-            transform: translateY(1px);
-        }
-        .btn-glow::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 200%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
-            transform: skewX(-20deg);
-        }
-        .btn-glow:hover::after {
-            animation: btnShine 1.5s infinite;
-        }
-        @keyframes btnShine {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
+    .auth-input {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
 
-        /* Shake animation for error */
-        .shake-animation {
-            animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-        }
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
-            40%, 60% { transform: translate3d(3px, 0, 0); }
-        }
-    </style>
+    .auth-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .auth-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .auth-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(88, 101, 242, 0.25);
+    }
+
+    .btn-primary {
+      background-color: var(--text-primary);
+      color: var(--bg-canvas);
+      border-radius: 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: background-color 150ms var(--ease-out), transform 120ms var(--ease-out), opacity 150ms var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #ffffff;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary.is-success {
+      background-color: var(--positive);
+      color: #0b140f;
+    }
+
+    .icon-btn {
+      color: var(--text-muted);
+      border-radius: 6px;
+      transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(237, 237, 237, 0.06);
+    }
+
+    .icon-btn:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 2px;
+    }
+
+    .keycap {
+      background-color: var(--bg-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      color: var(--text-secondary);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      line-height: 16px;
+      padding: 2px 6px;
+    }
+
+    .card-enter {
+      animation: cardEnter 320ms var(--ease-out) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .shake-error {
+      animation: shakeError 320ms var(--ease-out);
+    }
+
+    @keyframes shakeError {
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-icon {
+      animation: spin 750ms linear infinite;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 text-slate-100 font-sans antialiased relative selection:bg-brand-500 selection:text-white">
-    
-    <!-- Animated Interactive Particle Canvas -->
-    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
-    
-    <!-- Cyber Grid Overlay -->
-    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+<body class="min-h-screen flex items-center justify-center p-6 selection:bg-[#5865f2]/30 selection:text-[#ededed]">
 
-    <!-- Ambient Glowing Nebulas -->
-    <div class="fixed -top-40 -left-40 w-96 h-96 bg-brand-500/20 rounded-full blur-[120px] pointer-events-none animate-pulse-slow"></div>
-    <div class="fixed -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[140px] pointer-events-none animate-pulse-slow" style="animation-delay: 3s;"></div>
-    <div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
+  <main class="w-full max-w-[400px] card-enter">
+    <div id="authCard" class="auth-card p-8 space-y-6">
 
-    <!-- Login Container -->
-    <div class="w-full max-w-md glass-card spotlight-card rounded-3xl p-8 sm:p-10 z-10 relative">
-        
-        <!-- Top Status Indicator Pill -->
-        <div class="flex items-center justify-between mb-8">
-            <div class="flex items-center gap-2 bg-slate-800/80 border border-slate-700/60 rounded-full px-3 py-1 shadow-inner">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span class="text-[11px] font-mono tracking-wider font-semibold text-slate-300 uppercase">Gateway Active</span>
-            </div>
-            
-            <div class="flex items-center gap-1.5 text-xs text-slate-400 font-mono">
-                <i class="bi bi-shield-lock-fill text-brand-400"></i>
-                <span class="text-[11px]">HMAC-SHA256</span>
-            </div>
+      <!-- Brand & Context Header -->
+      <header class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="#232325" stroke="rgba(237,237,237,0.14)" stroke-width="1"/>
+              <path d="M8 8L16 16M16 8L8 16" stroke="#ededed" stroke-width="1.75" stroke-linecap="round"/>
+              <circle cx="16" cy="8" r="2" fill="#5865f2"/>
+            </svg>
+            <span class="text-[16px] font-semibold tracking-tight text-[#ededed]">SkillX</span>
+          </div>
+
+          <div class="flex items-center gap-2 text-[12px] font-mono text-[#85858b]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]" aria-hidden="true"></span>
+            <span>Admin portal</span>
+          </div>
         </div>
 
-        <!-- Header / Logo -->
-        <div class="text-center mb-8 relative">
-            <div class="relative w-20 h-20 mx-auto mb-4 animate-float">
-                <!-- Rotating Halo -->
-                <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-brand-500 via-purple-500 to-cyan-400 blur-md opacity-60 animate-spin-slow"></div>
-                <!-- Main Icon Box -->
-                <div class="relative w-20 h-20 bg-slate-900/90 rounded-2xl flex items-center justify-center border border-white/20 shadow-2xl">
-                    <i class="bi bi-robot text-4xl text-transparent bg-clip-text bg-gradient-to-br from-white via-indigo-200 to-brand-400"></i>
-                </div>
-                <!-- Mini Discord status badge -->
-                <div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-950 border-2 border-slate-900 flex items-center justify-center shadow-md">
-                    <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-                </div>
-            </div>
-
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center justify-center gap-2">
-                <span>SkillX</span>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-purple-400">Console</span>
-            </h1>
-            <p class="text-xs sm:text-sm text-slate-400 mt-2 font-normal">
-                Autonomous Discord Intelligence & Telemetry Platform
-            </p>
+        <div class="space-y-1.5 pt-1">
+          <h1 class="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-[#ededed]">
+            Sign in to console
+          </h1>
+          <p class="text-[14px] leading-[20px] text-[#a1a1a6]">
+            Enter the operator access key to manage Discord guilds, AI routing, and moderation logs
+          </p>
         </div>
+      </header>
 
-        <!-- Login Form -->
-        <form id="loginForm" class="space-y-5" onsubmit="handleLogin(event)">
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider font-mono">
-                        Master Access Key
-                    </label>
-                    <span id="keyIndicator" class="text-[10px] text-slate-500 font-mono">Encrypted Input</span>
-                </div>
-                <div class="relative group">
-                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-brand-400 transition-colors">
-                        <i class="bi bi-key-fill text-base"></i>
-                    </div>
-                    <input 
-                        type="password" 
-                        id="passwordInput" 
-                        required 
-                        placeholder="Enter master admin key..." 
-                        autocomplete="current-password"
-                        class="cyber-input w-full rounded-2xl pl-10 pr-12 py-3.5 text-sm text-white placeholder-slate-500 focus:outline-none transition-all font-mono"
-                    />
-                    <button 
-                        type="button" 
-                        onclick="toggleVisibility()" 
-                        class="absolute right-3.5 top-3.5 text-slate-400 hover:text-white transition-colors p-1"
-                        tabindex="-1"
-                        aria-label="Toggle password visibility"
-                    >
-                        <i id="eyeIcon" class="bi bi-eye text-base"></i>
-                    </button>
-                </div>
-            </div>
+      <!-- Sign-in Form -->
+      <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="passwordInput" class="text-[13px] font-medium text-[#ededed]">
+              Access key
+            </label>
+            <span class="text-[12px] font-mono text-[#85858b]">HMAC-SHA256</span>
+          </div>
 
-            <!-- Error Banner -->
-            <div id="errorAlert" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-2xl p-4 text-xs text-rose-300 flex items-center gap-3 backdrop-blur-md">
-                <i class="bi bi-exclamation-triangle-fill text-rose-400 text-lg flex-shrink-0"></i>
-                <span id="errorMessage" class="font-medium leading-relaxed">Invalid master password</span>
-            </div>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-[#85858b]">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/>
+                <path d="m21 2-9.6 9.6"/>
+                <circle cx="7.5" cy="15.5" r="5.5"/>
+              </svg>
+            </span>
 
-            <!-- Submit Button -->
-            <button 
-                type="submit" 
-                id="submitBtn"
-                class="btn-glow w-full text-white font-semibold py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-pointer text-sm tracking-wide transition-all shadow-xl"
+            <input
+              type="password"
+              id="passwordInput"
+              required
+              placeholder="Admin key"
+              autocomplete="current-password"
+              class="auth-input w-full h-11 pl-10 pr-10 text-[14px] font-mono"
+            />
+
+            <button
+              type="button"
+              onclick="toggleVisibility()"
+              class="icon-btn absolute right-1.5 top-1.5 w-8 h-8 flex items-center justify-center"
+              aria-label="Toggle access key visibility"
             >
-                <span id="btnText">Unlock Control Console</span>
-                <i id="btnIcon" class="bi bi-arrow-right-short text-xl transition-transform group-hover:translate-x-1"></i>
+              <svg id="eyeOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eyeClosed" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                <path d="m2 2 20 20"/>
+              </svg>
             </button>
-        </form>
-
-        <!-- Feature Pills -->
-        <div class="mt-8 pt-6 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-center text-[10px] text-slate-400 font-mono">
-            <div class="p-2 rounded-xl bg-slate-900/40 border border-slate-800/60 flex flex-col items-center gap-1">
-                <i class="bi bi-cpu text-brand-400 text-sm"></i>
-                <span>Gemini 3.5</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900/40 border border-slate-800/60 flex flex-col items-center gap-1">
-                <i class="bi bi-lightning-charge text-amber-400 text-sm"></i>
-                <span>Sub-50ms Ping</span>
-            </div>
-            <div class="p-2 rounded-xl bg-slate-900/40 border border-slate-800/60 flex flex-col items-center gap-1">
-                <i class="bi bi-shield-check text-emerald-400 text-sm"></i>
-                <span>Timing Safe</span>
-            </div>
+          </div>
         </div>
 
-        <div class="mt-4 text-center">
-            <span class="text-[11px] text-slate-500">Press <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[10px]">Enter ↵</kbd> to authenticate</span>
+        <!-- Error Banner -->
+        <div id="errorAlert" role="alert" class="hidden rounded-lg px-3.5 py-2.5 bg-[#e5484d]/10 border border-[#e5484d]/25 text-[13px] text-[#f3a6a8] flex items-start gap-2.5">
+          <svg class="shrink-0 mt-0.5 text-[#e5484d]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" x2="12" y1="8" y2="12"/>
+            <line x1="12" x2="12.01" y1="16" y2="16"/>
+          </svg>
+          <span id="errorMessage" class="leading-[18px]">Invalid access key</span>
         </div>
+
+        <button
+          type="submit"
+          id="submitBtn"
+          class="btn-primary w-full h-11 px-4 text-[14px] font-medium flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span id="btnText">Sign in</span>
+          <svg id="btnArrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+          <svg id="btnSpinner" class="hidden spin-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Quiet Footer Meta -->
+      <footer class="pt-4 border-t border-[rgba(237,237,237,0.08)] flex items-center justify-between text-[12px] text-[#85858b]">
+        <span>Timing-safe session auth</span>
+        <span class="flex items-center gap-1.5">
+          <kbd class="keycap">Enter</kbd>
+          <span>to submit</span>
+        </span>
+      </footer>
     </div>
+  </main>
 
-    <!-- Scripts -->
-    <script>
-        // Interactive Mouse Spotlight
-        const card = document.querySelector('.spotlight-card');
-        document.addEventListener('mousemove', (e) => {
-            if (!card) return;
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+  <script>
+    function toggleVisibility() {
+      const input = document.getElementById('passwordInput');
+      const eyeOpen = document.getElementById('eyeOpen');
+      const eyeClosed = document.getElementById('eyeClosed');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      eyeOpen.classList.toggle('hidden', show);
+      eyeClosed.classList.toggle('hidden', !show);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const password = document.getElementById('passwordInput').value;
+      const errorAlert = document.getElementById('errorAlert');
+      const errorMessage = document.getElementById('errorMessage');
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const btnArrow = document.getElementById('btnArrow');
+      const btnSpinner = document.getElementById('btnSpinner');
+      const authCard = document.getElementById('authCard');
+
+      errorAlert.classList.add('hidden');
+      submitBtn.disabled = true;
+      btnText.textContent = 'Verifying';
+      btnArrow.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
         });
+        const data = await res.json();
 
-        // Ambient Particle Network Canvas
-        const canvas = document.getElementById('ambientCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        let particles = [];
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
+        if (res.ok && data.success) {
+          btnText.textContent = 'Signed in';
+          btnSpinner.classList.add('hidden');
+          submitBtn.classList.add('is-success');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 260);
+        } else {
+          errorMessage.textContent = data.error || 'Authentication rejected';
+          errorAlert.classList.remove('hidden');
+          authCard.classList.remove('shake-error');
+          void authCard.offsetWidth;
+          authCard.classList.add('shake-error');
+          submitBtn.disabled = false;
+          btnText.textContent = 'Sign in';
+          btnSpinner.classList.add('hidden');
+          btnArrow.classList.remove('hidden');
         }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.vx = (Math.random() - 0.5) * 0.4;
-                this.vy = (Math.random() - 0.5) * 0.4;
-                this.radius = Math.random() * 1.6 + 0.6;
-                this.color = Math.random() > 0.5 ? 'rgba(88, 101, 242, ' : 'rgba(168, 85, 247, ';
-                this.alpha = Math.random() * 0.5 + 0.2;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0) this.x = width;
-                if (this.x > width) this.x = 0;
-                if (this.y < 0) this.y = height;
-                if (this.y > height) this.y = 0;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.color + this.alpha + ')';
-                ctx.fill();
-            }
-        }
-
-        const particleCount = Math.min(width > 768 ? 60 : 30, 80);
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
-
-        function renderCanvas() {
-            ctx.clearRect(0, 0, width, height);
-
-            // Connect nearby particles
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < 120) {
-                        ctx.beginPath();
-                        ctx.strokeStyle = `rgba(88, 101, 242, ${0.15 * (1 - dist / 120)})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(renderCanvas);
-        }
-        renderCanvas();
-
-        // Web Audio Synthesizer for Interactive UI Feedback
-        let audioCtx = null;
-        function playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.04) {
-            try {
-                if (!audioCtx) {
-                    const AudioContext = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContext) audioCtx = new AudioContext();
-                }
-                if (audioCtx && audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-                if (!audioCtx) return;
-
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {
-                // Silently skip if user has disabled audio
-            }
-        }
-
-        // Toggle password visibility
-        function toggleVisibility() {
-            playTone(600, 'triangle', 0.08, 0.03);
-            const input = document.getElementById('passwordInput');
-            const icon = document.getElementById('eyeIcon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.classList.replace('bi-eye', 'bi-eye-slash');
-            } else {
-                input.type = 'password';
-                icon.classList.replace('bi-eye-slash', 'bi-eye');
-            }
-        }
-
-        // Handle Login
-        async function handleLogin(e) {
-            e.preventDefault();
-            const password = document.getElementById('passwordInput').value;
-            const errorAlert = document.getElementById('errorAlert');
-            const errorMessage = document.getElementById('errorMessage');
-            const submitBtn = document.getElementById('submitBtn');
-            const btnText = document.getElementById('btnText');
-            const btnIcon = document.getElementById('btnIcon');
-            const formCard = document.querySelector('.glass-card');
-
-            errorAlert.classList.add('hidden');
-            submitBtn.disabled = true;
-            btnText.textContent = 'Verifying Credentials...';
-            btnIcon.className = 'bi bi-arrow-repeat text-lg animate-spin';
-            playTone(520, 'sine', 0.1, 0.04);
-
-            try {
-                const res = await fetch('/api/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ password })
-                });
-                const data = await res.json();
-
-                if (res.ok && data.success) {
-                    playTone(880, 'sine', 0.25, 0.06);
-                    btnText.textContent = 'Access Granted!';
-                    btnIcon.className = 'bi bi-check2-circle text-lg text-emerald-300';
-                    submitBtn.classList.remove('bg-gradient-to-r');
-                    submitBtn.classList.add('bg-emerald-600');
-                    setTimeout(() => {
-                        window.location.href = '/';
-                    }, 400);
-                } else {
-                    playTone(220, 'sawtooth', 0.25, 0.05);
-                    errorMessage.textContent = data.error || 'Authentication rejected.';
-                    errorAlert.classList.remove('hidden');
-                    formCard.classList.remove('shake-animation');
-                    void formCard.offsetWidth; // Trigger reflow
-                    formCard.classList.add('shake-animation');
-                    submitBtn.disabled = false;
-                    btnText.textContent = 'Unlock Control Console';
-                    btnIcon.className = 'bi bi-arrow-right-short text-xl';
-                }
-            } catch (err) {
-                playTone(180, 'sawtooth', 0.3, 0.05);
-                errorMessage.textContent = 'Network communication failure. Please verify server status.';
-                errorAlert.classList.remove('hidden');
-                submitBtn.disabled = false;
-                btnText.textContent = 'Unlock Control Console';
-                btnIcon.className = 'bi bi-arrow-right-short text-xl';
-            }
-        }
-    </script>
+      } catch (err) {
+        errorMessage.textContent = 'Unable to reach dashboard server';
+        errorAlert.classList.remove('hidden');
+        submitBtn.disabled = false;
+        btnText.textContent = 'Sign in';
+        btnSpinner.classList.add('hidden');
+        btnArrow.classList.remove('hidden');
+      }
+    }
+  </script>
 </body>
 </html>
